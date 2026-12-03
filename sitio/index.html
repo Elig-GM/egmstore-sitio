@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ====== SEO ====== -->
+<title>EGMStore — Software y soluciones para tu negocio</title>
+<meta name="description" content="EGMStore: software para tu negocio. NexoPOS Lite, punto de venta e inventario para Windows, y Parking Pro, la app Android para parqueaderos. Pago único, sin mensualidades y con soporte directo.">
+<meta name="keywords" content="EGMStore, software para negocio, software para tienda, punto de venta, POS, inventario, NexoPOS, NexoPOS Lite, Parking Pro, app parqueadero, software parqueadero, programas para negocio Colombia">
+<meta name="author" content="EGMTech">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#2E7DD1">
+<link rel="canonical" href="https://egmstore.shop/">
+<link rel="icon" href="favicon.ico" sizes="any">
+
+<!-- ====== Open Graph ====== -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EGMStore">
+<meta property="og:title" content="EGMStore — Software y soluciones para tu negocio">
+<meta property="og:description" content="Software y herramientas para tu tienda o negocio. Pago único, sin mensualidades.">
+<meta property="og:image" content="https://egmstore.shop/img/og-egmstore.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://egmstore.shop/">
+<meta property="og:locale" content="es_CO">
+
+<!-- ====== Twitter ====== -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EGMStore — Software para tu negocio">
+<meta name="twitter:description" content="Punto de venta, inventario y app para parqueaderos. Pago único, sin mensualidades.">
+<meta name="twitter:image" content="https://egmstore.shop/img/og-egmstore.jpg">
+
+<!-- ====== Datos estructurados ====== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "EGMStore",
+  "url": "https://egmstore.shop/",
+  "logo": "https://egmstore.shop/img/og-egmstore.jpg",
+  "description": "Software y soluciones para tu tienda o negocio."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "item": {
+        "@type": "SoftwareApplication",
+        "name": "NexoPOS Lite",
+        "operatingSystem": "Windows 10, Windows 11",
+        "applicationCategory": "BusinessApplication",
+        "url": "https://egmstore.shop/nexopos-lite.html",
+        "offers": { "@type": "Offer", "price": "29800", "priceCurrency": "COP" }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "item": {
+        "@type": "SoftwareApplication",
+        "name": "Parking Pro",
+        "operatingSystem": "Android 8.0 o superior",
+        "applicationCategory": "BusinessApplication",
+        "url": "https://egmstore.shop/parking-pro.html"
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+  :root{ --azul:#2E7DD1; --azuldk:#164a86; --tinta:#1f2d3d; --gris:#5b6b7b; --linea:#e3e8ee; --suave:#f5f8fb; --verde:#2e9e5b; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{ font-family:"Segoe UI",system-ui,Arial,sans-serif; color:var(--tinta); line-height:1.6; background:#fff; }
+  a{ color:inherit; text-decoration:none; }
+  .wrap{ max-width:1120px; margin:0 auto; padding:0 20px; }
+  .btn{ display:inline-block; padding:13px 24px; border-radius:12px; font-weight:700; font-size:15.5px; cursor:pointer; transition:.15s; border:2px solid transparent; }
+  .btn-primary{ background:var(--azul); color:#fff; }
+  .btn-primary:hover{ background:var(--azuldk); }
+  .btn-ghost{ background:#fff; color:var(--azul); border-color:var(--azul); }
+  .btn-ghost:hover{ background:var(--suave); }
+
+  header{ position:sticky; top:0; background:rgba(255,255,255,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--linea); z-index:10; }
+  .nav{ display:flex; align-items:center; justify-content:space-between; height:66px; }
+  .logo{ display:flex; align-items:center; gap:10px; font-weight:800; font-size:21px; color:var(--tinta); }
+  .logo .mark{ width:34px; height:34px; border-radius:9px; background:linear-gradient(160deg,var(--azul),var(--azuldk)); display:inline-block; }
+  .nav .links{ display:flex; gap:26px; align-items:center; }
+  .nav .links a{ color:var(--gris); font-weight:600; }
+  .nav .links a:hover{ color:var(--azul); }
+  .nav .links a.cta, .nav .links a.cta:hover{ color:#fff; }
+  @media(max-width:720px){ .nav .links a:not(.cta){ display:none; } }
+
+  .hero{ background:linear-gradient(180deg,var(--suave),#fff); padding:70px 0 46px; text-align:center; }
+  .hero h1{ font-size:48px; line-height:1.12; letter-spacing:-.5px; }
+  .hero h1 span{ color:var(--azul); }
+  .hero p.lead{ font-size:20px; color:var(--gris); margin:18px auto 26px; max-width:640px; }
+  .hero .actions{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  @media(max-width:720px){ .hero h1{ font-size:34px; } }
+
+  section{ padding:56px 0; }
+  .section-title{ text-align:center; margin-bottom:38px; }
+  .section-title h2{ font-size:32px; }
+  .section-title p{ color:var(--gris); margin-top:8px; font-size:17px; }
+
+  /* Productos */
+  .products{ display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:24px; }
+  .product{ border:1px solid var(--linea); border-radius:18px; overflow:hidden; background:#fff; display:flex; flex-direction:column; transition:.15s; }
+  .product:hover{ box-shadow:0 16px 38px rgba(20,40,70,.13); transform:translateY(-3px); }
+  .product .thumb{ background:var(--suave); border-bottom:1px solid var(--linea); aspect-ratio:16/10; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+  .product .thumb img{ width:100%; height:100%; object-fit:cover; }
+  .product .thumb.cel{ background:linear-gradient(160deg,#e8f1fb,#f5f8fb); }
+  .product .thumb.cel img{ width:auto; height:92%; margin-top:8%; object-fit:cover; object-position:top; border-radius:16px 16px 0 0; border:5px solid #1f2d3d; border-bottom:0; }
+  .product .body{ padding:22px 22px 24px; flex:1; display:flex; flex-direction:column; }
+  .product .cat{ font-size:12.5px; font-weight:700; color:var(--azul); text-transform:uppercase; letter-spacing:.4px; }
+  .product h3{ font-size:22px; margin:4px 0 6px; }
+  .product p{ color:var(--gris); font-size:15px; }
+  .product .price{ font-size:26px; font-weight:800; color:var(--tinta); margin:14px 0 4px; }
+  .product .price small{ font-size:14px; color:var(--gris); font-weight:600; }
+  .product .actions{ margin-top:16px; display:flex; gap:10px; flex-wrap:wrap; }
+  .product.soon{ text-align:center; }
+  .product.soon .thumb{ font-size:52px; color:#b7c4d2; }
+  .badge-soon{ display:inline-block; background:var(--suave); color:var(--gris); border:1px solid var(--linea); border-radius:999px; padding:5px 14px; font-weight:700; font-size:13px; margin-top:8px; }
+
+  /* Por qué */
+  .grid3{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  @media(max-width:820px){ .grid3{ grid-template-columns:1fr; } }
+  .why{ text-align:center; padding:8px; }
+  .why .ic{ width:56px; height:56px; border-radius:14px; background:var(--suave); display:flex; align-items:center; justify-content:center; font-size:27px; margin:0 auto 12px; }
+  .why h3{ font-size:19px; margin-bottom:4px; }
+  .why p{ color:var(--gris); font-size:15px; }
+
+  footer{ background:var(--tinta); color:#cdd8e4; padding:40px 0; margin-top:10px; font-size:15px; }
+  footer .wrap{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; }
+  footer a{ color:#fff; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/"><span class="mark"></span> EGMStore</a>
+    <nav class="links">
+      <a href="#productos">Productos</a>
+      <a href="#porque">¿Por qué EGMStore?</a>
+      <a href="nexopos-lite.html">NexoPOS Lite</a>
+      <a href="parking-pro.html">Parking Pro</a>
+      <a class="btn btn-primary cta" href="#productos">Ver productos</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <h1><span>EGMStore</span><br>Software y soluciones para tu negocio</h1>
+      <p class="lead">Herramientas prácticas para tu negocio: punto de venta e inventario para tu tienda, y una app para manejar tu parqueadero desde el celular.
+        <strong>Pago único</strong>, sin mensualidades y con soporte directo.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#productos">Ver productos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTOS -->
+  <section id="productos">
+    <div class="wrap">
+      <div class="section-title">
+        <h2>Nuestros productos</h2>
+        <p>Software listo para usar, pensado para negocios reales.</p>
+      </div>
+      <div class="products">
+
+        <!-- NexoPOS Lite -->
+        <article class="product">
+          <a class="thumb" href="nexopos-lite.html" aria-label="Ver NexoPOS Lite">
+            <img src="img/vender.png" alt="NexoPOS Lite — pantalla de venta" loading="lazy">
+          </a>
+          <div class="body">
+            <span class="cat">Punto de venta</span>
+            <h3>NexoPOS Lite</h3>
+            <p>Vende con código de barras, controla tu inventario, maneja el fiado y cuadra tu caja. Sin internet y sin mensualidades.</p>
+            <div class="price">$29.800 <small>· pago único</small></div>
+            <div class="actions">
+              <a class="btn btn-primary" href="nexopos-lite.html">Ver detalles</a>
+              <a class="btn btn-ghost" href="https://www.mercadolibre.com.co/sistema-programa-software-inventario-crea-codigo-de-barras/up/MCOU4137066387?pdp_filters=item_id:MCO1997096939" target="_blank" rel="noopener">Comprar</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Parking Pro -->
+        <article class="product">
+          <a class="thumb cel" href="parking-pro.html" aria-label="Ver Parking Pro">
+            <img src="img/parking/activos.jpg" alt="Parking Pro — vehículos activos" loading="lazy">
+          </a>
+          <div class="body">
+            <span class="cat">Parqueaderos · Android</span>
+            <h3>Parking Pro</h3>
+            <p>Registra ingresos con tiquete y QR, cobra por tiempo, maneja mensualidades y cuadra la caja. Desde el celular y sin internet.</p>
+            <div class="price">Pago único <small>· sin mensualidades</small></div>
+            <div class="actions">
+              <a class="btn btn-primary" href="parking-pro.html">Ver detalles</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Próximamente -->
+        <article class="product soon">
+          <div class="thumb">✦</div>
+          <div class="body">
+            <span class="cat">Próximamente</span>
+            <h3>Más soluciones</h3>
+            <p>Software pensado para tiendas, oficinas y emprendedores. En camino.</p>
+            <span class="badge-soon">Próximamente</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- POR QUÉ -->
+  <section id="porque" style="background:var(--suave);">
+    <div class="wrap">
+      <div class="section-title"><h2>¿Por qué comprar en EGMStore?</h2></div>
+      <div class="grid3">
+        <div class="why"><div class="ic">💳</div><h3>Pago único</h3><p>Sin mensualidades ni suscripciones. Lo compras una vez y es tuyo.</p></div>
+        <div class="why"><div class="ic">⚡</div><h3>Entrega inmediata</h3><p>Descarga al instante y actívalo el mismo día de tu compra.</p></div>
+        <div class="why"><div class="ic">💬</div><h3>Soporte directo</h3><p>Te acompañamos por el chat de la compra ante cualquier duda.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <strong style="color:#fff;">EGMStore</strong> — Software y soluciones para tu negocio<br>
+      por EGMTech
+    </div>
+    <div>
+      <a href="nexopos-lite.html">NexoPOS Lite</a> &nbsp;·&nbsp;
+      <a href="parking-pro.html">Parking Pro</a> &nbsp;·&nbsp;
+      <a href="manual.html">Manual de NexoPOS</a><br>
+      Soporte por el chat de la compra
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

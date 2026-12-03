@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parking Pro — App para parqueaderos en tu celular Android | EGMStore</title>
+<meta name="description" content="Parking Pro: app Android para administrar tu parqueadero. Registra ingresos con tiquete y QR, cobra por tiempo, maneja mensualidades, cuadra la caja e imprime por Bluetooth. Sin internet y pago único.">
+<meta name="keywords" content="parking pro, app parqueadero, software parqueadero, control de parqueadero, aplicación para parqueaderos, tiquete parqueadero, mensualidades parqueadero, Colombia">
+<meta name="author" content="EGMTech">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#2E7DD1">
+<link rel="canonical" href="https://egmstore.shop/parking-pro.html">
+<link rel="icon" href="favicon.ico" sizes="any">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EGMStore">
+<meta property="og:title" content="Parking Pro — Tu parqueadero en el celular">
+<meta property="og:description" content="Ingresos con tiquete y QR, cobro por tiempo, mensualidades y caja. Sin internet y pago único.">
+<meta property="og:image" content="https://egmstore.shop/img/parking/activos.jpg">
+<meta property="og:url" content="https://egmstore.shop/parking-pro.html">
+<meta property="og:locale" content="es_CO">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Parking Pro — Tu parqueadero en el celular">
+<meta name="twitter:image" content="https://egmstore.shop/img/parking/activos.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Parking Pro",
+  "operatingSystem": "Android 8.0 o superior",
+  "applicationCategory": "BusinessApplication",
+  "description": "App Android para parqueaderos: ingresos con tiquete y QR, cobro por tiempo, mensualidades, caja, informes e impresión Bluetooth.",
+  "image": "https://egmstore.shop/img/parking/activos.jpg",
+  "url": "https://egmstore.shop/parking-pro.html",
+  "author": { "@type": "Organization", "name": "EGMTech" }
+}
+</script>
+<style>
+  :root{ --azul:#2E7DD1; --azuldk:#164a86; --tinta:#1f2d3d; --gris:#5b6b7b; --linea:#e3e8ee; --suave:#f5f8fb; --verde:#2e9e5b; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{ font-family:"Segoe UI",system-ui,Arial,sans-serif; color:var(--tinta); line-height:1.6; background:#fff; }
+  a{ color:inherit; text-decoration:none; }
+  .wrap{ max-width:1120px; margin:0 auto; padding:0 20px; }
+  .btn{ display:inline-block; padding:14px 26px; border-radius:12px; font-weight:700; font-size:16px; cursor:pointer; transition:.15s; border:2px solid transparent; }
+  .btn-primary{ background:var(--azul); color:#fff; }
+  .btn-primary:hover{ background:var(--azuldk); }
+  .btn-ghost{ background:#fff; color:var(--azul); border-color:var(--azul); }
+  .btn-ghost:hover{ background:var(--suave); }
+
+  /* Header */
+  header{ position:sticky; top:0; background:rgba(255,255,255,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--linea); z-index:10; }
+  .nav{ display:flex; align-items:center; justify-content:space-between; height:66px; }
+  .logo{ display:flex; align-items:center; gap:10px; font-weight:800; font-size:20px; color:var(--tinta); }
+  .logo .mark{ width:34px; height:34px; border-radius:9px; background:linear-gradient(160deg,var(--azul),var(--azuldk)); display:inline-block; }
+  .nav .links{ display:flex; gap:26px; align-items:center; }
+  .nav .links a{ color:var(--gris); font-weight:600; }
+  .nav .links a:hover{ color:var(--azul); }
+  .nav .links a.cta, .nav .links a.cta:hover{ color:#fff; }
+  .nav .cta{ padding:10px 18px; font-size:15px; }
+  @media(max-width:780px){ .nav .links a:not(.cta){ display:none; } }
+
+  /* Hero */
+  .hero{ background:linear-gradient(180deg,var(--suave),#fff); padding:64px 0 40px; }
+  .hero h1{ font-size:46px; line-height:1.15; letter-spacing:-.5px; }
+  .hero h1 span{ color:var(--azul); }
+  .hero p.lead{ font-size:20px; color:var(--gris); margin:18px 0 26px; max-width:620px; }
+  .hero .actions{ display:flex; gap:14px; flex-wrap:wrap; }
+  .hero-img{ margin-top:38px; border-radius:14px; border:1px solid var(--linea); box-shadow:0 20px 50px rgba(20,40,70,.18); width:100%; height:auto; display:block; }
+  @media(max-width:780px){ .hero h1{ font-size:34px; } }
+
+  /* Badges */
+  .badges{ display:flex; gap:12px; flex-wrap:wrap; margin-top:26px; }
+  .badge{ background:#fff; border:1px solid var(--linea); border-radius:999px; padding:8px 16px; font-weight:600; font-size:14px; color:var(--tinta); }
+  .badge b{ color:var(--verde); }
+
+  section{ padding:56px 0; }
+  .section-title{ text-align:center; margin-bottom:36px; }
+  .section-title h2{ font-size:32px; }
+  .section-title p{ color:var(--gris); margin-top:8px; font-size:17px; }
+
+  /* Features */
+  .grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  @media(max-width:880px){ .grid{ grid-template-columns:1fr; } }
+  .card{ border:1px solid var(--linea); border-radius:16px; padding:24px; background:#fff; }
+  .card .ic{ width:46px; height:46px; border-radius:11px; background:var(--suave); display:flex; align-items:center; justify-content:center; font-size:24px; margin-bottom:14px; }
+  .card h3{ font-size:19px; margin-bottom:6px; }
+  .card p{ color:var(--gris); font-size:15.5px; }
+
+  /* Gallery */
+  .shots{ display:grid; grid-template-columns:repeat(2,1fr); gap:22px; }
+  @media(max-width:880px){ .shots{ grid-template-columns:1fr; } }
+  .shots img{ width:100%; border-radius:12px; border:1px solid var(--linea); box-shadow:0 8px 22px rgba(20,40,70,.10); }
+  .shot figcaption{ text-align:center; color:var(--gris); font-size:14px; margin-top:8px; }
+
+  /* Ideal para */
+  .chips{ display:flex; flex-wrap:wrap; gap:12px; justify-content:center; }
+  .chip{ background:var(--suave); border:1px solid var(--linea); border-radius:999px; padding:10px 20px; font-weight:600; }
+
+  /* Precio */
+  .precio{ background:linear-gradient(160deg,var(--azul),var(--azuldk)); color:#fff; border-radius:22px; padding:44px; text-align:center; }
+  .precio h2{ font-size:32px; }
+  .precio .price{ font-size:20px; opacity:.9; margin:10px 0 4px; }
+  .precio ul{ list-style:none; display:inline-flex; flex-direction:column; gap:8px; margin:22px 0 26px; text-align:left; }
+  .precio ul li::before{ content:"✓  "; font-weight:800; }
+  .precio .btn-primary{ background:#fff; color:var(--azul); }
+  .precio .btn-primary:hover{ background:var(--suave); }
+
+  /* FAQ */
+  details{ border:1px solid var(--linea); border-radius:12px; padding:16px 20px; margin-bottom:12px; background:#fff; }
+  details summary{ font-weight:700; cursor:pointer; font-size:17px; }
+  details p{ color:var(--gris); margin-top:10px; }
+
+  /* Video */
+  .video{ position:relative; padding-bottom:56.25%; height:0; border-radius:14px; overflow:hidden; box-shadow:0 12px 30px rgba(20,40,70,.15); background:#0b1622; }
+  .video iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .yt-facade{ position:absolute; inset:0; display:block; cursor:pointer; }
+  .yt-facade .poster{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .yt-btn{ position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:90px; height:62px; border-radius:14px; background:rgba(0,0,0,.72); transition:.15s; }
+  .yt-btn::after{ content:""; position:absolute; top:50%; left:53%; transform:translate(-50%,-50%); border-style:solid; border-width:15px 0 15px 26px; border-color:transparent transparent transparent #fff; }
+  .yt-facade:hover .yt-btn{ background:#c00; }
+
+  footer{ background:var(--tinta); color:#cdd8e4; padding:40px 0; margin-top:20px; font-size:15px; }
+  footer .wrap{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; }
+  footer a{ color:#fff; }
+  /* Celular */
+  .hero-grid{ display:grid; grid-template-columns:1.2fr .8fr; gap:40px; align-items:center; }
+  @media(max-width:880px){ .hero-grid{ grid-template-columns:1fr; } }
+  .phone{ width:100%; max-width:300px; margin:0 auto; display:block; border-radius:30px; border:8px solid #1f2d3d; box-shadow:0 22px 50px rgba(20,40,70,.25); background:#1f2d3d; }
+  .phones{ display:grid; grid-template-columns:repeat(4,1fr); gap:22px; }
+  @media(max-width:880px){ .phones{ grid-template-columns:repeat(2,1fr); } }
+  .phones img{ width:100%; border-radius:20px; border:6px solid #1f2d3d; box-shadow:0 10px 24px rgba(20,40,70,.16); display:block; }
+  .phones figcaption{ text-align:center; color:var(--gris); font-size:14px; margin-top:8px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="index.html"><span class="mark"></span> EGMStore</a>
+    <nav class="links">
+      <a href="index.html">Inicio</a>
+      <a href="#caracteristicas">Características</a>
+      <a href="#capturas">Capturas</a>
+      <a href="#precio">Precio</a>
+      <a href="#faq">Preguntas</a>
+      <a class="btn btn-primary cta" href="#precio">Comprar</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1><span>Parking Pro</span> — tu parqueadero, desde el celular</h1>
+        <p class="lead">Registra cada vehículo con su tiquete y código QR, cobra por el tiempo exacto, maneja las mensualidades y cuadra la caja al final del turno.
+          <strong>Sin internet</strong> y <strong>sin mensualidades</strong>.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#precio">Comprar</a>
+          <a class="btn btn-ghost" href="#capturas">Ver cómo se ve</a>
+        </div>
+        <div class="badges">
+          <span class="badge"><b>✓</b> Pago único</span>
+          <span class="badge"><b>✓</b> Sin internet</span>
+          <span class="badge"><b>✓</b> Android 8 o superior</span>
+          <span class="badge"><b>✓</b> Impresora Bluetooth</span>
+        </div>
+      </div>
+      <img class="phone" src="img/parking/activos.jpg" width="540" height="1140" alt="Parking Pro: lista de vehículos activos con el tiempo y el valor a cobrar" loading="eager">
+    </div>
+  </section>
+
+  <section id="caracteristicas">
+    <div class="wrap">
+      <div class="section-title">
+        <h2>Todo el parqueadero en una app</h2>
+        <p>Pensada para la portería: rápida, clara y con letra grande.</p>
+      </div>
+      <div class="grid">
+        <article class="card"><div class="ic">🚗</div><h3>Ingresos en segundos</h3><p>Placa y tipo de vehículo, y sale el tiquete con su consecutivo y código QR. La app avisa cuántos cupos quedan.</p></article>
+        <article class="card"><div class="ic">⏱️</div><h3>Cobro por tiempo exacto</h3><p>Tarifa por hora o por minuto, minutos de gracia y tarifa plana por día. Escanea el QR a la salida y la app calcula el valor.</p></article>
+        <article class="card"><div class="ic">💳</div><h3>Varias formas de pago</h3><p>Efectivo, tarjeta o transferencia, y pago mixto entre dos métodos. Calcula el cambio y maneja tiquetes perdidos.</p></article>
+        <article class="card"><div class="ic">📅</div><h3>Mensualidades</h3><p>Planes de mes, 15 o 7 días por placa. Mientras está vigente, el vehículo sale sin pagar. Te avisa qué mensualidades están por vencer.</p></article>
+        <article class="card"><div class="ic">💵</div><h3>Caja y cierres</h3><p>Base, ingresos, retiros y cierre de turno con el efectivo esperado. Sabes si la caja cuadra.</p></article>
+        <article class="card"><div class="ic">📊</div><h3>Informes</h3><p>Ventas por día, por método de pago, por vehículo y por usuario. Exporta a CSV para abrirlos en Excel.</p></article>
+        <article class="card"><div class="ic">🖨️</div><h3>Imprime donde quieras</h3><p>Impresoras térmicas de 58&nbsp;mm por Bluetooth, USB o red, o la impresión de Android. Si la impresora falla, el tiquete queda en cola.</p></article>
+        <article class="card"><div class="ic">👥</div><h3>Usuarios y auditoría</h3><p>Administrador y cajeros con sus permisos. Cada cobro, anulación y cambio queda registrado con quién y cuándo.</p></article>
+        <article class="card"><div class="ic">🛡️</div><h3>Tus datos seguros</h3><p>Todo queda en tu celular. Copia de seguridad automática diaria y respaldo manual cuando quieras.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="capturas" style="background:var(--suave);">
+    <div class="wrap">
+      <div class="section-title">
+        <h2>Míralo por dentro</h2>
+        <p>Así se ve Parking Pro en el celular.</p>
+      </div>
+      <div class="phones">
+        <figure><img src="img/parking/inicio.jpg" alt="Resumen del día en Parking Pro" loading="lazy"><figcaption>Resumen del día</figcaption></figure>
+        <figure><img src="img/parking/ingreso.jpg" alt="Ingreso registrado con código QR" loading="lazy"><figcaption>Ingreso con QR</figcaption></figure>
+        <figure><img src="img/parking/cobro.jpg" alt="Cobro de la salida" loading="lazy"><figcaption>Cobro de la salida</figcaption></figure>
+        <figure><img src="img/parking/mensualidades.jpg" alt="Mensualidades por placa" loading="lazy"><figcaption>Mensualidades</figcaption></figure>
+        <figure><img src="img/parking/caja.jpg" alt="Control de caja" loading="lazy"><figcaption>Caja</figcaption></figure>
+        <figure><img src="img/parking/informes.jpg" alt="Informes de ventas" loading="lazy"><figcaption>Informes</figcaption></figure>
+        <figure><img src="img/parking/auditoria.jpg" alt="Auditoría de cambios" loading="lazy"><figcaption>Auditoría</figcaption></figure>
+        <figure><img src="img/parking/activos.jpg" alt="Vehículos activos" loading="lazy"><figcaption>Vehículos activos</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-title"><h2>Ideal para</h2></div>
+      <div class="chips">
+        <span class="chip">Parqueaderos públicos</span>
+        <span class="chip">Parqueaderos de motos</span>
+        <span class="chip">Conjuntos y edificios</span>
+        <span class="chip">Negocios con parqueadero propio</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="precio">
+    <div class="wrap">
+      <div class="precio">
+        <h2>Un solo pago. Tuyo para siempre.</h2>
+        <p class="price">Pago único · Sin mensualidades · Licencia por celular</p>
+        <ul>
+          <li>Todas las funciones incluidas</li>
+          <li>Funciona sin internet</li>
+          <li>Copias de seguridad de tus datos</li>
+          <li>Soporte por el chat de la compra</li>
+        </ul>
+        <div>
+          <a class="btn btn-primary" href="#precio">Comprar en MercadoLibre</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap" style="max-width:820px;">
+      <div class="section-title"><h2>Preguntas frecuentes</h2></div>
+      <details><summary>¿Necesito internet para usarla?</summary><p>No. Parking Pro funciona sin internet; todos los datos se guardan en tu celular.</p></details>
+      <details><summary>¿Tiene mensualidades?</summary><p>No. Es un pago único, sin suscripciones.</p></details>
+      <details><summary>¿Qué celular necesito?</summary><p>Un celular o tablet Android 8.0 o superior.</p></details>
+      <details><summary>¿Qué impresora sirve?</summary><p>Impresoras térmicas de 58&nbsp;mm (ESC/POS) por Bluetooth, USB o red. También puedes imprimir con el servicio de impresión de Android.</p></details>
+      <details><summary>¿En cuántos celulares puedo usarla?</summary><p>La licencia es por equipo. Cada celular guarda sus propios datos; no se sincronizan entre sí.</p></details>
+      <details><summary>¿Cómo actualizo sin perder datos?</summary><p>Instala la versión nueva encima de la que tienes, sin desinstalar. Antes, haz una copia de seguridad desde Configuración &gt; Datos.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <strong style="color:#fff;">EGMStore</strong> — Software y soluciones para tu negocio<br>
+      Parking Pro · App para parqueaderos.
+    </div>
+    <div>
+      <a href="index.html">Inicio</a> &nbsp;·&nbsp;
+      <a href="nexopos-lite.html">NexoPOS Lite</a><br>
+      Soporte por el chat de la compra
+    </div>
+  </div>
+</footer>
+</body>
+</html>
