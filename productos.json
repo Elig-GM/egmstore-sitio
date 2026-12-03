@@ -1,0 +1,138 @@
+{
+  "sitio": {
+    "nombre": "EGMStore",
+    "empresa": "EGMTech",
+    "dominio": "https://egmstore.shop",
+    "etiqueta": "Software colombiano para negocios",
+    "titular": "Vende, cobra y cuadra la caja sin pagar mensualidades.",
+    "resumen": "Programas listos para usar en tu tienda o en tu parqueadero. Funcionan sin internet, los pagas una vez y te acompañamos por chat.",
+    "descripcion": "EGMStore: software para tu negocio. Punto de venta e inventario para Windows y app Android para parqueaderos. Pago único, sin mensualidades.",
+    "sellos": ["Pago único", "Sin internet", "Soporte directo"],
+    "porQue": [
+      { "icono": "pago", "titulo": "Pago único", "texto": "Lo compras una vez y es tuyo. Sin suscripciones ni cobros escondidos." },
+      { "icono": "descarga", "titulo": "Entrega inmediata", "texto": "Lo descargas al instante y lo activas el mismo día de la compra." },
+      { "icono": "chat", "titulo": "Soporte directo", "texto": "Te respondemos por el chat de la compra ante cualquier duda." }
+    ]
+  },
+  "productos": [
+    {
+      "id": "nexopos-lite",
+      "nombre": "NexoPOS Lite",
+      "tema": "azul",
+      "categoria": "Punto de venta",
+      "plataforma": "Windows 10 y 11",
+      "sistema": "Windows 10, Windows 11",
+      "formato": "escritorio",
+      "precio": 29800,
+      "licencia": "Licencia por computador",
+      "enlaceCompra": "https://www.mercadolibre.com.co/sistema-programa-software-inventario-crea-codigo-de-barras/up/MCOU4137066387?pdp_filters=item_id:MCO1997096939",
+      "enlaceSecundario": { "texto": "Descargar y probar", "url": "nexopos-lite/manual.html" },
+      "manual": "manual.html",
+      "botonInicio": "Para mi tienda",
+      "titular": "El punto de venta que cabe en tu mostrador.",
+      "resumen": "Vende con código de barras, controla el inventario, maneja el fiado y cuadra la caja. Sin internet y sin mensualidades.",
+      "lema": "Para tiendas, minimercados, droguerías, ferreterías, ropa y tecnología.",
+      "descripcion": "NexoPOS Lite: punto de venta e inventario para Windows. Vende con código de barras, controla el stock, maneja el fiado y cuadra la caja. Pago único y sin internet.",
+      "palabras": "nexopos, nexopos lite, punto de venta, software punto de venta, POS, programa para tienda, inventario, caja registradora, minimercado, droguería, ferretería, Colombia",
+      "puntos": [
+        "Vende con lector de código o buscando por nombre",
+        "Inventario con tallas, vencimientos y seriales",
+        "Fiado, caja y ganancia real del día",
+        "Tiquete en impresora térmica de 58 u 80 mm"
+      ],
+      "tituloFunciones": "Un solo programa para toda la tienda",
+      "funciones": [
+        { "titulo": "Vende en segundos", "texto": "Lector de código o búsqueda por nombre. Efectivo, tarjeta, transferencia, mixto o fiado." },
+        { "titulo": "Inventario al día", "texto": "Existencias, alertas de stock bajo e importación desde Excel." },
+        { "titulo": "Llegó mercancía", "texto": "Registra lo que trae el proveedor y las existencias se suman solas, con el costo actualizado." },
+        { "titulo": "Ganancia de verdad", "texto": "Lo que ganas después de costos, y tus productos más vendidos del día, la semana o el mes." },
+        { "titulo": "Fiado y caja", "texto": "Cuentas por cobrar y abonos. Cierre de caja con arqueo: sabes si cuadra, sobra o falta." },
+        { "titulo": "Para tu tipo de negocio", "texto": "Tallas y colores, vencimientos e INVIMA, seriales y garantía, venta por peso." },
+        { "titulo": "Varias ventas a la vez", "texto": "Pausa una venta, atiende al siguiente cliente y vuelve a la primera sin perder nada." },
+        { "titulo": "Usuarios y auditoría", "texto": "Cajeros con sus permisos. Cada venta, devolución y cambio de precio queda registrado." },
+        { "titulo": "Impresora y cajón", "texto": "Tiquetes en térmicas de 58 y 80 mm, y abre el cajón monedero al cobrar." }
+      ],
+      "portada": "img/vender.png",
+      "imagenBloque": "img/ganancia.jpg",
+      "capturas": [
+        { "img": "img/inventario.png", "texto": "Inventario" },
+        { "img": "img/llego-mercancia.jpg", "texto": "Llegó mercancía" },
+        { "img": "img/ganancia.jpg", "texto": "Ganancia real" },
+        { "img": "img/caja.png", "texto": "Caja y arqueo" },
+        { "img": "img/clientes.png", "texto": "Clientes y fiado" },
+        { "img": "img/mas-vendido.jpg", "texto": "Más vendidos" }
+      ],
+      "idealPara": ["Tiendas de barrio", "Minimercados", "Papelerías", "Droguerías", "Ferreterías", "Tiendas de ropa", "Tecnología"],
+      "incluye": ["Todas las funciones incluidas", "Funciona sin internet", "Copia de seguridad automática diaria", "Soporte por el chat de la compra"],
+      "preguntas": [
+        { "p": "¿Necesito internet?", "r": "No. Todo se guarda en tu computador." },
+        { "p": "¿Tiene mensualidades?", "r": "No. Es un pago único, sin suscripciones." },
+        { "p": "¿Funciona con impresora térmica y cajón monedero?", "r": "Sí: térmicas de 58 y 80 mm (ESC/POS), y abre el cajón monedero al cobrar en efectivo." },
+        { "p": "¿En cuántos computadores lo instalo?", "r": "La licencia es por equipo. Si cambias de computador, pides una clave de activación nueva." },
+        { "p": "¿Mis datos están seguros?", "r": "Hay copia de seguridad automática diaria y puedes guardar una en USB o en la nube cuando quieras." }
+      ],
+      "imagenRedes": "img/og-image.jpg"
+    },
+    {
+      "id": "parking-pro",
+      "nombre": "Parking Pro",
+      "tema": "amarillo",
+      "categoria": "Parqueaderos",
+      "plataforma": "Android 8 o superior",
+      "sistema": "Android 8.0 o superior",
+      "formato": "celular",
+      "precio": null,
+      "licencia": "Licencia por celular",
+      "enlaceCompra": null,
+      "enlaceSecundario": { "texto": "Ver cómo se ve", "url": "#capturas" },
+      "botonInicio": "Para mi parqueadero",
+      "titular": "Tu parqueadero, en el celular de la portería.",
+      "resumen": "Registra cada vehículo con su tiquete y código QR, cobra el tiempo exacto, maneja las mensualidades y cuadra la caja al final del turno.",
+      "lema": "Todo el parqueadero en el celular de la portería.",
+      "descripcion": "Parking Pro: app Android para parqueaderos. Ingresos con tiquete y QR, cobro por tiempo, mensualidades, caja e impresión Bluetooth. Sin internet y pago único.",
+      "palabras": "parking pro, app parqueadero, software parqueadero, control de parqueadero, tiquete parqueadero, mensualidades parqueadero, Colombia",
+      "puntos": [
+        "Ingreso con tiquete y código QR",
+        "Cobro por hora o minuto, con minutos de gracia",
+        "Mensualidades: la placa sale sin pagar",
+        "Impresora Bluetooth de 58 mm"
+      ],
+      "tituloFunciones": "Todo lo que pasa en la portería",
+      "subtituloFunciones": "Pensada para usarse de pie y con prisa: botones grandes, letra clara y pocos pasos.",
+      "funciones": [
+        { "titulo": "Ingresos en segundos", "texto": "Placa y tipo de vehículo, y sale el tiquete con consecutivo y código QR. Te dice cuántos cupos quedan." },
+        { "titulo": "Cobro por tiempo exacto", "texto": "Tarifa por hora o por minuto, minutos de gracia y tarifa plana por día. Escanea el QR y la app calcula." },
+        { "titulo": "Varias formas de pago", "texto": "Efectivo, tarjeta, transferencia o mixto entre dos. Calcula el cambio y maneja tiquetes perdidos." },
+        { "titulo": "Mensualidades", "texto": "Planes de mes, 15 o 7 días por placa. Mientras está vigente, el vehículo sale sin pagar." },
+        { "titulo": "Caja y cierres", "texto": "Base, ingresos, retiros y cierre de turno con el efectivo esperado." },
+        { "titulo": "Informes", "texto": "Ventas por día, método de pago, vehículo y usuario. Exporta a CSV para Excel." },
+        { "titulo": "Imprime donde quieras", "texto": "Térmicas de 58 mm por Bluetooth, USB o red. Si la impresora falla, el tiquete queda en cola." },
+        { "titulo": "Usuarios y auditoría", "texto": "Administrador y cajeros con permisos. Cada cobro y anulación queda registrado." },
+        { "titulo": "Tus datos seguros", "texto": "Todo en tu celular, con copia de seguridad automática diaria." }
+      ],
+      "portada": ["img/parking/ingreso.jpg", "img/parking/activos.jpg"],
+      "imagenBloque": ["img/parking/ingreso.jpg", "img/parking/activos.jpg"],
+      "capturas": [
+        { "img": "img/parking/inicio.jpg", "texto": "Resumen del día" },
+        { "img": "img/parking/cobro.jpg", "texto": "Cobro de la salida" },
+        { "img": "img/parking/mensualidades.jpg", "texto": "Mensualidades" },
+        { "img": "img/parking/caja.jpg", "texto": "Caja" },
+        { "img": "img/parking/informes.jpg", "texto": "Informes" },
+        { "img": "img/parking/auditoria.jpg", "texto": "Auditoría" },
+        { "img": "img/parking/ingreso.jpg", "texto": "Ingreso con QR" },
+        { "img": "img/parking/activos.jpg", "texto": "Vehículos activos" }
+      ],
+      "idealPara": ["Parqueaderos públicos", "Parqueaderos de motos", "Conjuntos y edificios", "Negocios con parqueadero propio"],
+      "incluye": ["Todas las funciones incluidas", "Funciona sin internet", "Copia de seguridad automática diaria", "Soporte por el chat de la compra"],
+      "preguntas": [
+        { "p": "¿Necesito internet para usarla?", "r": "No. Todos los datos se guardan en tu celular." },
+        { "p": "¿Tiene mensualidades?", "r": "No. Es un pago único, sin suscripciones." },
+        { "p": "¿Qué celular necesito?", "r": "Un celular o tablet con Android 8.0 o superior." },
+        { "p": "¿Qué impresora sirve?", "r": "Térmicas de 58 mm (ESC/POS) por Bluetooth, USB o red. También puedes imprimir con el servicio de impresión de Android." },
+        { "p": "¿En cuántos celulares puedo usarla?", "r": "La licencia es por equipo. Cada celular guarda sus propios datos; no se sincronizan entre sí." },
+        { "p": "¿Cómo actualizo sin perder datos?", "r": "Instala la versión nueva encima de la que tienes, sin desinstalar. Antes, haz una copia de seguridad desde Configuración > Datos." }
+      ],
+      "imagenRedes": "img/parking/activos.jpg"
+    }
+  ]
+}
