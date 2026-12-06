@@ -1,5 +1,9 @@
 // Arma el sitio en sitio/ a partir de productos.json y la carpeta estatico/.
-// Uso: node construir.mjs   (sin dependencias; Cloudflare Pages lo corre en cada publicación)
+// Uso: node construir.mjs   (sin dependencias; Netlify lo corre en cada publicación)
+// Los precios salen de egmtech.cloud: el de la página, el que pones en Administración; el de
+// MercadoLibre, el que tiene la publicación (se lee cada hora). Se escriben en el HTML al armar y
+// precios.js los vuelve a leer al abrir la página, así un cambio se ve sin publicar de nuevo. Si no
+// responden, quedan «precio» y «enlaceCompra» de productos.json como precio de MercadoLibre.
 import { readFileSync, writeFileSync, rmSync, mkdirSync, cpSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -26,9 +30,33 @@ for (const p of productos) {
   const imagenes = [p.portada, p.imagenBloque, p.imagenRedes, ...(p.capturas ?? []).map((c) => c.img)].flat().filter(Boolean);
   for (const img of imagenes) if (!existsSync(join(raiz, "estatico", img))) errores.push(`${donde}: no existe la imagen estatico/${img}.`);
 }
+for (const p of productos)
+  if (p.producto != null && !["nexopos", "parking"].includes(p.producto)) errores.push(`Producto «${p.nombre}»: «producto» debe ser "nexopos", "parking" o no estar.`);
 if (errores.length) {
   console.error("No se pudo armar el sitio:\n- " + errores.join("\n- "));
   process.exit(1);
+}
+
+// ---------- Precios de egmtech.cloud ----------
+async function leerPrecios() {
+  if (!sitio.precios) return null;
+  try {
+    const r = await fetch(sitio.precios.url, {
+      method: "POST", body: "{}", signal: AbortSignal.timeout(10000),
+      headers: { apikey: sitio.precios.clave, "Content-Type": "application/json" },
+    });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    return await r.json();
+  } catch (e) {
+    console.warn(`Aviso: no se pudieron leer los precios de egmtech.cloud (${e.message}); se usan los de productos.json.`);
+    return null;
+  }
+}
+const precios = await leerPrecios();
+for (const p of productos) {
+  const leido = p.producto && precios?.[p.producto];
+  p.web = leido?.web ?? null;
+  p.ml = leido ? leido.ml ?? null : p.enlaceCompra ? { price: p.precio, url: p.enlaceCompra } : null;
 }
 
 // ---------- Utilidades ----------
@@ -42,9 +70,22 @@ const iconos = {
   chat: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path>',
 };
 const icono = (n) => `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8DB8EA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconos[n] ?? ""}</svg>`;
-const comprar = (p, clase = "boton boton-primario", texto = "Comprar en MercadoLibre") =>
-  p.enlaceCompra ? `<a class="${clase}" href="${esc(p.enlaceCompra)}" target="_blank" rel="noopener">${texto}</a>` : `<span class="pronto">Muy pronto en MercadoLibre</span>`;
-const precioTexto = (p) => (p.precio ? pesos(p.precio) : "Pago único");
+// Precio y botones de compra. La compra en egmtech.cloud va primero cuando está activa; MercadoLibre
+// queda al lado. Los data-campo los actualiza precios.js con los precios del momento.
+const principal = (p) => p.web ?? p.ml;
+const precioTexto = (p) => (principal(p)?.price ? pesos(principal(p).price) : "Pago único");
+const textoComprar = (p, conPrecio) => (p.web ? (conPrecio ? `Comprar por ${pesos(p.web.price)}` : "Comprar") : "Comprar en MercadoLibre");
+const enlace = (o) => (o === "web" ? "" : ' target="_blank" rel="noopener"');
+function comprar(p, clase = "boton boton-primario", conPrecio = false) {
+  const datos = p.producto ? ` data-p="${p.producto}"` : "";
+  const fuera = !p.web && p.ml ? enlace("ml") : "";
+  const uno = principal(p)
+    ? `<a class="${clase}" href="${esc(principal(p).url)}"${fuera}${datos} data-campo="comprar"${conPrecio ? " data-con-precio" : ""}>${textoComprar(p, conPrecio)}</a>`
+    : `<span class="pronto"${datos} data-campo="pronto">Muy pronto</span>`;
+  const dos = p.producto ? `<a class="${clase.replace("boton-primario", "boton-borde")}" href="${esc(p.ml?.url ?? "#")}"${enlace("ml")}${datos} data-campo="comprar-ml"${p.web && p.ml ? "" : " hidden"}>En MercadoLibre${p.ml ? ` · ${pesos(p.ml.price)}` : ""}</a>` : "";
+  return uno + dos;
+}
+const precioHtml = (p) => `<span${p.producto ? ` data-p="${p.producto}" data-campo="monto"` : ""}>${precioTexto(p)}</span>`;
 const imagenes = (p, clase, ancho) => lista(p).map((src, i) => `<img class="${clase}" src="${esc(src)}" alt="" width="${ancho}" loading="${i ? "lazy" : "eager"}">`).join("");
 
 function pagina({ titulo, descripcion, ruta, imagen, palabras, cuerpo, ld, menu }) {
@@ -76,7 +117,7 @@ ${palabras ? `<meta name="keywords" content="${esc(palabras)}">\n` : ""}<meta na
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilos.css">
-</head>
+${sitio.precios ? `<script>window.PRECIOS = ${JSON.stringify(sitio.precios)};</script>\n<script src="precios.js" defer></script>\n` : ""}</head>
 <body>
 <header class="menu">
   <div class="contenedor">
@@ -107,7 +148,7 @@ const ldProducto = (p) => ({
   url: url(`${p.id}.html`),
   image: url(p.imagenRedes ?? lista(p.portada)[0]),
   author: { "@type": "Organization", name: sitio.empresa },
-  ...(p.precio ? { offers: { "@type": "Offer", price: String(p.precio), priceCurrency: "COP", url: url(`${p.id}.html`) } } : {}),
+  ...(principal(p)?.price ? { offers: { "@type": "Offer", price: String(principal(p).price), priceCurrency: "COP", url: url(`${p.id}.html`) } } : {}),
 });
 
 // ---------- Inicio ----------
@@ -125,7 +166,7 @@ function inicio() {
         <h3 class="titulo-3">${esc(p.nombre)}</h3>
         <p>${esc(p.lema)}</p>
         <ul class="puntos">${p.puntos.map((t, k) => `<li><b>${String(k + 1).padStart(2, "0")}</b>${esc(t)}</li>`).join("")}</ul>
-        <p class="precio">${precioTexto(p)}${p.precio ? "<small>pago único</small>" : "<small>sin mensualidades</small>"}</p>
+        <p class="precio">${precioHtml(p)}<small>pago único</small></p>
         <div class="acciones">${comprar(p)}<a class="boton boton-borde" href="${p.id}.html">Ver detalles</a></div>
       </div>
       <div class="bloque-imagen ${p.formato}">${p.formato === "celular" ? imagenes(p.imagenBloque ?? p.portada, "cel", 540) : `<img src="${esc(lista(p.imagenBloque ?? p.portada)[0])}" alt="" width="1100" loading="lazy">`}</div>
@@ -189,7 +230,7 @@ function paginaProducto(p) {
       <p class="etiqueta">${esc(p.nombre)} · ${esc(p.plataforma)}</p>
       <h1 class="titulo-1">${esc(p.titular)}</h1>
       <p class="entrada">${esc(p.resumen)}</p>
-      <div class="acciones">${comprar(p, "boton boton-primario", p.precio ? `Comprar por ${pesos(p.precio)}` : "Comprar en MercadoLibre")}${p.enlaceSecundario ? `<a class="boton boton-borde" href="${esc(p.enlaceSecundario.url)}">${esc(p.enlaceSecundario.texto)}</a>` : ""}</div>
+      <div class="acciones">${comprar(p, "boton boton-primario", true)}${p.enlaceSecundario ? `<a class="boton boton-borde" href="${esc(p.enlaceSecundario.url)}">${esc(p.enlaceSecundario.texto)}</a>` : ""}</div>
       <img class="pantalla" src="${esc(lista(p.portada)[0])}" alt="Pantalla de ${esc(p.nombre)}" width="1100" height="619">
     </div>`;
   const cuerpo = `
@@ -215,12 +256,12 @@ function paginaProducto(p) {
     <div class="caja-precio">
       <div>
         <h2 class="titulo-2">Un solo pago. Tuyo para siempre.</h2>
-        <p class="monto">${precioTexto(p)}</p>
-        <p class="nota">${p.precio ? "Pago único · " : ""}${esc(p.licencia ?? "Sin mensualidades")}</p>
+        <p class="monto">${precioHtml(p)}</p>
+        <p class="nota">Pago único · ${esc(p.licencia ?? "Sin mensualidades")}</p>
       </div>
       <div>
         <ul>${(p.incluye ?? []).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
-        <div style="display: flex; flex-direction: column">${comprar(p, "boton")}</div>
+        <div class="columna-compra">${comprar(p, "boton")}</div>
       </div>
     </div>
   </section>

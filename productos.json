@@ -3,6 +3,10 @@
     "nombre": "EGMStore",
     "empresa": "EGMTech",
     "dominio": "https://egmstore.shop",
+    "precios": {
+      "url": "https://kahtwtnfxyxzyrtvkgpo.supabase.co/rest/v1/rpc/precios_publicos",
+      "clave": "sb_publishable_zgZtH7Fm8kWNUbmi6Zxg9Q_4WJDMv01"
+    },
     "etiqueta": "Software colombiano para negocios",
     "titular": "Vende, cobra y cuadra la caja sin pagar mensualidades.",
     "resumen": "Programas listos para usar en tu tienda o en tu parqueadero. Funcionan sin internet, los pagas una vez y te acompañamos por chat.",
@@ -17,6 +21,7 @@
   "productos": [
     {
       "id": "nexopos-lite",
+      "producto": "nexopos",
       "nombre": "NexoPOS Lite",
       "tema": "azul",
       "categoria": "Punto de venta",
@@ -75,6 +80,7 @@
     },
     {
       "id": "parking-pro",
+      "producto": "parking",
       "nombre": "Parking Pro",
       "tema": "amarillo",
       "categoria": "Parqueaderos",

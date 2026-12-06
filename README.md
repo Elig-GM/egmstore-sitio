@@ -6,12 +6,15 @@ Página de [egmstore.shop](https://egmstore.shop): NexoPOS Lite, Parking Pro y l
 
 Todo el contenido está en **`productos.json`**. No hay que tocar HTML:
 
-- **Precio**: cambia `"precio"` (número sin puntos, en pesos; `null` = sin precio todavía).
-- **Enlace de compra**: `"enlaceCompra"` (URL de MercadoLibre; `null` muestra «Muy pronto en MercadoLibre»).
+- **Precios**: no se cambian aquí. Salen de egmtech.cloud (`"producto"` dice cuál: `nexopos` o `parking`):
+  - el de la página es el que pones en egmtech.cloud → Administración, y el botón «Comprar» lleva a egmtech.cloud/comprar/…;
+  - el de MercadoLibre lo lee egmtech.cloud de la publicación cada hora, y sale en «En MercadoLibre · $…».
+  Se escriben al armar el sitio y `precios.js` los vuelve a leer al abrir la página, así que un cambio se ve sin publicar de nuevo.
+- **Respaldo**: `"precio"` y `"enlaceCompra"` solo se usan si egmtech.cloud no responde (como precio de MercadoLibre).
 - **Producto nuevo**: copia un bloque de `"productos"`, cambia `"id"` (será `<id>.html`), textos e imágenes. `"tema"` es `azul` o `amarillo`; `"formato"` es `escritorio` o `celular`.
 - **Imágenes**: van en `estatico/img/`.
 
-Al hacer push a `main`, Cloudflare arma y publica el sitio solo.
+Al hacer push a `main`, Netlify arma y publica el sitio solo.
 
 ## Archivos
 
@@ -26,7 +29,7 @@ node construir.mjs
 node serve-sitio.js  # abre http://localhost:8080
 ```
 
-## Cloudflare Pages
+## Netlify
 
 - Repositorio: `egmstore-sitio`, rama `main`
 - Comando de compilación: `node construir.mjs`

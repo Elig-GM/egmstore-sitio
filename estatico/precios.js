@@ -1,0 +1,52 @@
+// Pone los precios del momento (egmtech.cloud y MercadoLibre) sobre los que quedaron al armar el
+// sitio, para que un cambio en Administración o en la publicación se vea sin publicar de nuevo.
+// Si no responde, la página queda como se armó.
+(async () => {
+  const conf = window.PRECIOS;
+  if (!conf) return;
+  let datos;
+  try {
+    const r = await fetch(conf.url, { method: "POST", body: "{}", headers: { apikey: conf.clave, "Content-Type": "application/json" } });
+    if (!r.ok) return;
+    datos = await r.json();
+  } catch {
+    return;
+  }
+  const pesos = (n) => "$" + Math.round(n).toLocaleString("es-CO").replace(/,/g, ".");
+  const fuera = (a, si) => {
+    if (si) { a.target = "_blank"; a.rel = "noopener"; } else { a.removeAttribute("target"); a.removeAttribute("rel"); }
+  };
+  for (const el of document.querySelectorAll("[data-p][data-campo]")) {
+    const p = datos?.[el.dataset.p];
+    if (!p) continue;
+    const web = p.web?.price ? p.web : null;
+    const ml = p.ml?.price ? p.ml : null;
+    const principal = web ?? ml;
+    switch (el.dataset.campo) {
+      case "monto":
+        el.textContent = principal ? pesos(principal.price) : "Pago único";
+        break;
+      case "pronto":
+      case "comprar": {
+        if (!principal) { el.hidden = true; break; }
+        let a = el;
+        if (el.tagName !== "A") {
+          a = document.createElement("a");
+          a.className = el.closest(".caja-precio") ? "boton" : "boton boton-primario";
+          a.dataset.p = el.dataset.p;
+          a.dataset.campo = "comprar";
+          el.replaceWith(a);
+        }
+        a.hidden = false;
+        a.href = principal.url;
+        fuera(a, !web);
+        a.textContent = web ? ("conPrecio" in a.dataset ? `Comprar por ${pesos(web.price)}` : "Comprar") : "Comprar en MercadoLibre";
+        break;
+      }
+      case "comprar-ml":
+        el.hidden = !(web && ml);
+        if (ml) { el.href = ml.url; el.textContent = `En MercadoLibre · ${pesos(ml.price)}`; }
+        break;
+    }
+  }
+})();
