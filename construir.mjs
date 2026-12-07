@@ -1,17 +1,73 @@
-// Arma el sitio en sitio/ a partir de productos.json y la carpeta estatico/.
+// Arma el sitio en sitio/ con los productos de egmtech.cloud y la carpeta estatico/.
 // Uso: node construir.mjs   (sin dependencias; Netlify lo corre en cada publicación)
-// Los precios salen de egmtech.cloud: el de la página, el que pones en Administración; el de
+// Los productos se editan en egmtech.cloud/admin → Configuración → Tienda, y «Publicar» le pide a
+// Netlify que arme el sitio de nuevo. Se leen con store_catalog(); si no responde, se usan los de
+// productos.json (copia de respaldo, que también tiene los textos generales del sitio en «sitio»).
+// Las imágenes subidas desde el panel se descargan a img/subidas/.
+// Los precios también salen de egmtech.cloud: el de la página, el que pones en Administración; el de
 // MercadoLibre, el que tiene la publicación (se lee cada hora). Se escriben en el HTML al armar y
 // precios.js los vuelve a leer al abrir la página, así un cambio se ve sin publicar de nuevo. Si no
-// responden, quedan «precio» y «enlaceCompra» de productos.json como precio de MercadoLibre.
+// responden, quedan «precio» y «enlaceCompra» del producto como precio de MercadoLibre.
 import { readFileSync, writeFileSync, rmSync, mkdirSync, cpSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { createHash } from "node:crypto";
 
 const raiz = dirname(fileURLToPath(import.meta.url));
 const salida = join(raiz, "sitio");
 const datos = JSON.parse(readFileSync(join(raiz, "productos.json"), "utf8"));
-const { sitio, productos } = datos;
+const { sitio } = datos;
+
+// Llama una función de egmtech.cloud (Supabase) sin sesión; null si no responde.
+async function egmtech(funcion, que) {
+  if (!sitio.precios) return null;
+  try {
+    const r = await fetch(sitio.precios.url.replace(/[^/]+$/, funcion), {
+      method: "POST", body: "{}", signal: AbortSignal.timeout(10000),
+      headers: { apikey: sitio.precios.clave, "Content-Type": "application/json" },
+    });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    return await r.json();
+  } catch (e) {
+    console.warn(`Aviso: no se pudieron leer ${que} de egmtech.cloud (${e.message}); se usan los de productos.json.`);
+    return null;
+  }
+}
+
+// ---------- Productos ----------
+const catalogo = await egmtech("store_catalog", "los productos");
+if (Array.isArray(catalogo) && catalogo.length === 0) {
+  console.error("No se pudo armar el sitio: en egmtech.cloud no hay productos visibles. Muestra al menos uno en Configuración → Tienda.");
+  process.exit(1);
+}
+const productos = Array.isArray(catalogo) ? catalogo : datos.productos;
+console.log(`Productos de ${Array.isArray(catalogo) ? "egmtech.cloud" : "productos.json"}: ${productos.map((p) => p.id).join(", ")}.`);
+
+// Las imágenes subidas en el panel (https://…/storage/v1/object/public/tienda/…) se descargan y
+// quedan en img/subidas/ con un nombre que no se repite.
+const subidas = new Map();
+const esSubida = (ruta) => typeof ruta === "string" && /^https:\/\//.test(ruta);
+async function bajar(ruta) {
+  if (!esSubida(ruta)) return ruta;
+  if (!subidas.has(ruta)) {
+    const ext = (ruta.match(/\.(png|jpe?g|webp)$/i)?.[1] ?? "png").toLowerCase();
+    const nombre = `img/subidas/${createHash("sha256").update(ruta).digest("hex").slice(0, 16)}.${ext}`;
+    try {
+      const r = await fetch(ruta, { signal: AbortSignal.timeout(30000) });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      subidas.set(ruta, { nombre, contenido: Buffer.from(await r.arrayBuffer()) });
+    } catch (e) {
+      subidas.set(ruta, { nombre, error: e.message });
+    }
+  }
+  return subidas.get(ruta).nombre;
+}
+for (const p of productos) {
+  for (const campo of ["portada", "imagenBloque", "imagenRedes"])
+    if (p[campo] != null) p[campo] = Array.isArray(p[campo]) ? await Promise.all(p[campo].map(bajar)) : await bajar(p[campo]);
+  for (const c of p.capturas ?? []) c.img = await bajar(c.img);
+}
+const existe = (img) => [...subidas.values()].some((s) => s.nombre === img && s.contenido) || existsSync(join(raiz, "estatico", img));
 
 // ---------- Validación: un error aquí detiene la publicación en vez de subir una página rota ----------
 const errores = [];
@@ -28,31 +84,18 @@ for (const p of productos) {
   if (p.precio != null && !(Number.isInteger(p.precio) && p.precio > 0)) errores.push(`${donde}: «precio» debe ser un número entero sin puntos (ej. 29800) o null.`);
   if (p.enlaceCompra != null && !/^https:\/\//.test(p.enlaceCompra)) errores.push(`${donde}: «enlaceCompra» debe empezar por https:// o ser null.`);
   const imagenes = [p.portada, p.imagenBloque, p.imagenRedes, ...(p.capturas ?? []).map((c) => c.img)].flat().filter(Boolean);
-  for (const img of imagenes) if (!existsSync(join(raiz, "estatico", img))) errores.push(`${donde}: no existe la imagen estatico/${img}.`);
+  for (const img of imagenes) if (!existe(img)) errores.push(`${donde}: no existe la imagen ${img}.`);
 }
 for (const p of productos)
   if (p.producto != null && !["nexopos", "parking"].includes(p.producto)) errores.push(`Producto «${p.nombre}»: «producto» debe ser "nexopos", "parking" o no estar.`);
+for (const [ruta, s] of subidas) if (s.error) errores.push(`No se pudo descargar ${ruta} (${s.error}).`);
 if (errores.length) {
   console.error("No se pudo armar el sitio:\n- " + errores.join("\n- "));
   process.exit(1);
 }
 
 // ---------- Precios de egmtech.cloud ----------
-async function leerPrecios() {
-  if (!sitio.precios) return null;
-  try {
-    const r = await fetch(sitio.precios.url, {
-      method: "POST", body: "{}", signal: AbortSignal.timeout(10000),
-      headers: { apikey: sitio.precios.clave, "Content-Type": "application/json" },
-    });
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    return await r.json();
-  } catch (e) {
-    console.warn(`Aviso: no se pudieron leer los precios de egmtech.cloud (${e.message}); se usan los de productos.json.`);
-    return null;
-  }
-}
-const precios = await leerPrecios();
+const precios = await egmtech("precios_publicos", "los precios");
 for (const p of productos) {
   const leido = p.producto && precios?.[p.producto];
   p.web = leido?.web ?? null;
@@ -293,6 +336,8 @@ function paginaProducto(p) {
 rmSync(salida, { recursive: true, force: true });
 mkdirSync(salida, { recursive: true });
 cpSync(join(raiz, "estatico"), salida, { recursive: true });
+if (subidas.size) mkdirSync(join(salida, "img", "subidas"), { recursive: true });
+for (const s of subidas.values()) writeFileSync(join(salida, s.nombre), s.contenido);
 writeFileSync(join(salida, "index.html"), inicio());
 for (const p of productos) writeFileSync(join(salida, `${p.id}.html`), paginaProducto(p));
 const hoy = new Date().toISOString().slice(0, 10);

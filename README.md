@@ -2,24 +2,24 @@
 
 Página de [egmstore.shop](https://egmstore.shop): NexoPOS Lite, Parking Pro y los productos que vengan.
 
-## Cambiar un precio o agregar un producto
+## Cambiar un producto o agregar uno
 
-Todo el contenido está en **`productos.json`**. No hay que tocar HTML:
+Los productos se editan en **egmtech.cloud/admin → Configuración → Tienda**: textos, funciones, capturas (se suben desde el celular), preguntas, orden y si se ven o no. Al terminar, «Publicar» le pide a Netlify que arme el sitio de nuevo (1 o 2 minutos). No hay que tocar este repositorio.
 
-- **Precios**: no se cambian aquí. Salen de egmtech.cloud (`"producto"` dice cuál: `nexopos` o `parking`):
-  - el de la página es el que pones en egmtech.cloud → Administración, y el botón «Comprar» lleva a egmtech.cloud/comprar/…;
+- **Precios**: no se cambian aquí ni en Tienda. Salen de egmtech.cloud (`"producto"` dice cuál: `nexopos` o `parking`):
+  - el de la página es el que pones en egmtech.cloud → Administración → Configuración → Precios, y el botón «Comprar» lleva a egmtech.cloud/comprar/…;
   - el de MercadoLibre lo lee egmtech.cloud de la publicación cada hora, y sale en «En MercadoLibre · $…».
   Se escriben al armar el sitio y `precios.js` los vuelve a leer al abrir la página, así que un cambio se ve sin publicar de nuevo.
-- **Respaldo**: `"precio"` y `"enlaceCompra"` solo se usan si egmtech.cloud no responde (como precio de MercadoLibre).
-- **Producto nuevo**: copia un bloque de `"productos"`, cambia `"id"` (será `<id>.html`), textos e imágenes. `"tema"` es `azul` o `amarillo`; `"formato"` es `escritorio` o `celular`.
-- **Imágenes**: van en `estatico/img/`.
+- **Imágenes subidas** en el panel: `construir.mjs` las descarga a `img/subidas/` al armar.
+- **Respaldo**: si egmtech.cloud no responde, se usan los `"productos"` de `productos.json` (la copia de diciembre de 2026). `"precio"` y `"enlaceCompra"` solo se usan si no hay precios de egmtech.cloud.
+- **Textos generales del sitio** (titular del inicio, sellos, «por qué»): siguen en `"sitio"` de `productos.json`.
 
-Al hacer push a `main`, Netlify arma y publica el sitio solo.
+Al hacer push a `main`, Netlify también arma y publica el sitio.
 
 ## Archivos
 
-- `productos.json`: textos, precios, enlaces e imágenes.
-- `construir.mjs`: arma el sitio en `sitio/` (inicio, una página por producto, sitemap). Valida el JSON y avisa si falta algo.
+- `productos.json`: textos generales del sitio y copia de respaldo de los productos.
+- `construir.mjs`: arma el sitio en `sitio/` (inicio, una página por producto, sitemap) con los productos de egmtech.cloud. Valida y no publica si falta algo.
 - `estatico/`: lo que se copia tal cual (estilos, imágenes, manual, favicon, robots.txt).
 
 ## Probar en el computador
