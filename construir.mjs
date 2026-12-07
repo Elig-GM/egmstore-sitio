@@ -96,10 +96,13 @@ if (errores.length) {
 
 // ---------- Precios de egmtech.cloud ----------
 const precios = await egmtech("precios_publicos", "los precios");
+// Los que solo se venden en MercadoLibre, con «publicacionML», tienen su precio en tienda.<id>.
 for (const p of productos) {
-  const leido = p.producto && precios?.[p.producto];
+  p.clave = p.producto ?? (p.publicacionML ? `tienda:${p.id}` : null);
+  const leido = p.producto ? precios?.[p.producto] : p.publicacionML ? precios?.tienda?.[p.id] : null;
+  const aMano = p.enlaceCompra ? { price: p.precio, url: p.enlaceCompra } : null;
   p.web = leido?.web ?? null;
-  p.ml = leido ? leido.ml ?? null : p.enlaceCompra ? { price: p.precio, url: p.enlaceCompra } : null;
+  p.ml = p.producto && leido ? leido.ml ?? null : leido?.ml ?? aMano;
 }
 
 // ---------- Utilidades ----------
@@ -122,15 +125,15 @@ const precioTexto = (p) => (principal(p)?.price ? conAntes(principal(p)) : "Pago
 const textoComprar = (p, conPrecio) => (p.web ? (conPrecio ? `Comprar por ${pesos(p.web.price)}` : "Comprar") : "Comprar en MercadoLibre");
 const enlace = (o) => (o === "web" ? "" : ' target="_blank" rel="noopener"');
 function comprar(p, clase = "boton boton-primario", conPrecio = false) {
-  const datos = p.producto ? ` data-p="${p.producto}"` : "";
+  const datos = p.clave ? ` data-p="${p.clave}"` : "";
   const fuera = !p.web && p.ml ? enlace("ml") : "";
   const uno = principal(p)
     ? `<a class="${clase}" href="${esc(principal(p).url)}"${fuera}${datos} data-campo="comprar"${conPrecio ? " data-con-precio" : ""}>${textoComprar(p, conPrecio)}</a>`
     : `<span class="pronto"${datos} data-campo="pronto">Muy pronto</span>`;
-  const dos = p.producto ? `<a class="${clase.replace("boton-primario", "boton-borde")}" href="${esc(p.ml?.url ?? "#")}"${enlace("ml")}${datos} data-campo="comprar-ml"${p.web && p.ml ? "" : " hidden"}>En MercadoLibre${p.ml ? ` · ${conAntes(p.ml)}` : ""}</a>` : "";
+  const dos = p.clave ? `<a class="${clase.replace("boton-primario", "boton-borde")}" href="${esc(p.ml?.url ?? "#")}"${enlace("ml")}${datos} data-campo="comprar-ml"${p.web && p.ml ? "" : " hidden"}>En MercadoLibre${p.ml ? ` · ${conAntes(p.ml)}` : ""}</a>` : "";
   return uno + dos;
 }
-const precioHtml = (p) => `<span${p.producto ? ` data-p="${p.producto}" data-campo="monto"` : ""}>${precioTexto(p)}</span>`;
+const precioHtml = (p) => `<span${p.clave ? ` data-p="${p.clave}" data-campo="monto"` : ""}>${precioTexto(p)}</span>`;
 const imagenes = (p, clase, ancho) => lista(p).map((src, i) => `<img class="${clase}" src="${esc(src)}" alt="" width="${ancho}" loading="${i ? "lazy" : "eager"}">`).join("");
 
 function pagina({ titulo, descripcion, ruta, imagen, palabras, cuerpo, ld, menu }) {

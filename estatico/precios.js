@@ -19,8 +19,11 @@
     if (si) { a.target = "_blank"; a.rel = "noopener"; } else { a.removeAttribute("target"); a.removeAttribute("rel"); }
   };
   for (const el of document.querySelectorAll("[data-p][data-campo]")) {
-    const p = datos?.[el.dataset.p];
-    if (!p) continue;
+    // «tienda:<id>»: un producto que solo se vende en MercadoLibre. Si su publicación no se ha
+    // leído, queda el precio escrito a mano con el que se armó la página.
+    const clave = el.dataset.p;
+    const p = clave.startsWith("tienda:") ? datos?.tienda?.[clave.slice(7)] : datos?.[clave];
+    if (!p || (clave.startsWith("tienda:") && !p.ml)) continue;
     const web = p.web?.price ? p.web : null;
     const ml = p.ml?.price ? p.ml : null;
     const principal = web ?? ml;
