@@ -34,3 +34,5 @@ node serve-sitio.js  # abre http://localhost:8080
 - Repositorio: `egmstore-sitio`, rama `main`
 - Comando de compilación: `node construir.mjs`
 - Carpeta de salida: `sitio`
+
+Permitir
