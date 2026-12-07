@@ -53,8 +53,14 @@ async function bajar(ruta) {
     const ext = (ruta.match(/\.(png|jpe?g|webp)$/i)?.[1] ?? "png").toLowerCase();
     const nombre = `img/subidas/${createHash("sha256").update(ruta).digest("hex").slice(0, 16)}.${ext}`;
     try {
-      const r = await fetch(ruta, { signal: AbortSignal.timeout(30000) });
+      // Solo del almacenamiento de egmtech.cloud, y solo imágenes de hasta 5 MB.
+      const permitido = sitio.precios && new URL(ruta).origin === new URL(sitio.precios.url).origin
+        && new URL(ruta).pathname.startsWith("/storage/v1/object/public/tienda/");
+      if (!permitido) throw new Error("no es una imagen subida en egmtech.cloud");
+      const r = await fetch(ruta, { signal: AbortSignal.timeout(30000), redirect: "error" });
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      if (!/^image\/(png|jpeg|webp)$/.test(r.headers.get("content-type") ?? "")) throw new Error("no es PNG, JPG ni WebP");
+      if (Number(r.headers.get("content-length") ?? 0) > 5 * 1024 * 1024) throw new Error("pesa más de 5 MB");
       subidas.set(ruta, { nombre, contenido: Buffer.from(await r.arrayBuffer()) });
     } catch (e) {
       subidas.set(ruta, { nombre, error: e.message });
@@ -83,6 +89,11 @@ for (const p of productos) {
   if (!["escritorio", "celular"].includes(p.formato)) errores.push(`${donde}: «formato» debe ser "escritorio" o "celular".`);
   if (p.precio != null && !(Number.isInteger(p.precio) && p.precio > 0)) errores.push(`${donde}: «precio» debe ser un número entero sin puntos (ej. 29800) o null.`);
   if (p.enlaceCompra != null && !/^https:\/\//.test(p.enlaceCompra)) errores.push(`${donde}: «enlaceCompra» debe empezar por https:// o ser null.`);
+  // Los enlaces van en href: https:// o una dirección del mismo sitio, nunca javascript: ni otros.
+  const enlaceOk = (u) => typeof u === "string" && (/^https:\/\//.test(u) || /^(#|[a-z0-9])[A-Za-z0-9/_.#?=&-]*$/.test(u));
+  if (p.enlaceSecundario != null && !(enlaceOk(p.enlaceSecundario.url) && typeof p.enlaceSecundario.texto === "string"))
+    errores.push(`${donde}: «enlaceSecundario.url» debe empezar por https:// o ser una página del sitio.`);
+  if (p.manual != null && !enlaceOk(p.manual)) errores.push(`${donde}: «manual» debe empezar por https:// o ser una página del sitio.`);
   const imagenes = [p.portada, p.imagenBloque, p.imagenRedes, ...(p.capturas ?? []).map((c) => c.img)].flat().filter(Boolean);
   for (const img of imagenes) if (!existe(img)) errores.push(`${donde}: no existe la imagen ${img}.`);
 }
