@@ -13,6 +13,8 @@
     return;
   }
   const pesos = (n) => "$" + Math.round(n).toLocaleString("es-CO").replace(/,/g, ".");
+  // Con descuento de MercadoLibre, el precio de antes va tachado al lado.
+  const conAntes = (o) => (o.regular > o.price ? `<s>${pesos(o.regular)}</s> ` : "") + pesos(o.price);
   const fuera = (a, si) => {
     if (si) { a.target = "_blank"; a.rel = "noopener"; } else { a.removeAttribute("target"); a.removeAttribute("rel"); }
   };
@@ -24,7 +26,7 @@
     const principal = web ?? ml;
     switch (el.dataset.campo) {
       case "monto":
-        el.textContent = principal ? pesos(principal.price) : "Pago único";
+        el.innerHTML = principal ? conAntes(principal) : "Pago único";
         break;
       case "pronto":
       case "comprar": {
@@ -45,7 +47,7 @@
       }
       case "comprar-ml":
         el.hidden = !(web && ml);
-        if (ml) { el.href = ml.url; el.textContent = `En MercadoLibre · ${pesos(ml.price)}`; }
+        if (ml) { el.href = ml.url; el.innerHTML = `En MercadoLibre · ${conAntes(ml)}`; }
         break;
     }
   }

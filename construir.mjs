@@ -73,7 +73,9 @@ const icono = (n) => `<svg width="32" height="32" viewBox="0 0 24 24" fill="none
 // Precio y botones de compra. La compra en egmtech.cloud va primero cuando está activa; MercadoLibre
 // queda al lado. Los data-campo los actualiza precios.js con los precios del momento.
 const principal = (p) => p.web ?? p.ml;
-const precioTexto = (p) => (principal(p)?.price ? pesos(principal(p).price) : "Pago único");
+// Con descuento de MercadoLibre, el precio de antes va tachado al lado.
+const conAntes = (o) => (o.regular > o.price ? `<s>${pesos(o.regular)}</s> ` : "") + pesos(o.price);
+const precioTexto = (p) => (principal(p)?.price ? conAntes(principal(p)) : "Pago único");
 const textoComprar = (p, conPrecio) => (p.web ? (conPrecio ? `Comprar por ${pesos(p.web.price)}` : "Comprar") : "Comprar en MercadoLibre");
 const enlace = (o) => (o === "web" ? "" : ' target="_blank" rel="noopener"');
 function comprar(p, clase = "boton boton-primario", conPrecio = false) {
@@ -82,7 +84,7 @@ function comprar(p, clase = "boton boton-primario", conPrecio = false) {
   const uno = principal(p)
     ? `<a class="${clase}" href="${esc(principal(p).url)}"${fuera}${datos} data-campo="comprar"${conPrecio ? " data-con-precio" : ""}>${textoComprar(p, conPrecio)}</a>`
     : `<span class="pronto"${datos} data-campo="pronto">Muy pronto</span>`;
-  const dos = p.producto ? `<a class="${clase.replace("boton-primario", "boton-borde")}" href="${esc(p.ml?.url ?? "#")}"${enlace("ml")}${datos} data-campo="comprar-ml"${p.web && p.ml ? "" : " hidden"}>En MercadoLibre${p.ml ? ` · ${pesos(p.ml.price)}` : ""}</a>` : "";
+  const dos = p.producto ? `<a class="${clase.replace("boton-primario", "boton-borde")}" href="${esc(p.ml?.url ?? "#")}"${enlace("ml")}${datos} data-campo="comprar-ml"${p.web && p.ml ? "" : " hidden"}>En MercadoLibre${p.ml ? ` · ${conAntes(p.ml)}` : ""}</a>` : "";
   return uno + dos;
 }
 const precioHtml = (p) => `<span${p.producto ? ` data-p="${p.producto}" data-campo="monto"` : ""}>${precioTexto(p)}</span>`;

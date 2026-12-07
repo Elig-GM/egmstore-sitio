@@ -26,6 +26,8 @@ a { color: inherit; }
 .acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 
 [hidden] { display: none !important; }
+[data-campo] s { font-weight: 500; opacity: .6; text-decoration-thickness: 2px; }
+.caja-precio .monto s, .precio s { font-size: .55em; margin-right: 6px; }
 .boton { display: inline-block; text-decoration: none; padding: 16px 24px; border-radius: 12px; font-weight: 600; font-size: 16px; border: 1px solid transparent; transition: background .15s, border-color .15s; }
 .boton-primario { background: var(--acento, #1F5FA8); color: #fff; }
 .boton-primario:hover { background: var(--acento-osc, #164A86); }
