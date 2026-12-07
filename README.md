@@ -35,4 +35,4 @@ node serve-sitio.js  # abre http://localhost:8080
 - Comando de compilación: `node construir.mjs`
 - Carpeta de salida: `sitio`
 
-Permitir
+Publico
